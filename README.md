@@ -69,7 +69,7 @@ The stack is four services: Inbox Zero, Redis-HTTP, Redis and Postgres.
 
 **Sign in** at `https://YOUR_DOMAIN` with Google or Microsoft, using an address listed in `AUTH_ALLOWED_EMAILS`. To add teammates, extend that list, or set `AUTH_ALLOWED_EMAIL_DOMAINS=yourcompany.com` instead.
 
-**Memory.** Expect about 1.1 GB at idle on Railway: about 0.9 GB for Inbox Zero, 120 MB each for Redis-HTTP and Postgres, and under 10 MB for Redis. Inbox Zero alone is over the Trial plan's limit, so deploy on Hobby or above.
+**Memory.** Expect about 1.1 GB at idle on Railway: about 0.9 GB for Inbox Zero, 120 MB each for Redis-HTTP and Postgres, and under 10 MB for Redis. Inbox Zero alone is over the Trial plan's limit, so deploy on Hobby or above. If you lower the memory limit of the Inbox Zero service to 2 GB or less, it crashes about a minute after it starts, because Node sizes its heap from that limit. At 1.5 GB it held in our test with `NODE_OPTIONS=--max-old-space-size=900` set on the service, but that is tight: leave the limit alone unless you have to.
 
 **Custom domain.** Add it in the Inbox Zero service's Settings → Networking. Set `NEXT_PUBLIC_BASE_URL` to `https://your.domain`, then update the OAuth redirect URIs and the Pub/Sub push endpoint to the new domain.
 
