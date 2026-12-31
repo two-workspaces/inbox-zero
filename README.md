@@ -77,6 +77,8 @@ The stack is four services: Inbox Zero, Redis-HTTP, Redis and Postgres.
 
 **Backups.** Everything lives in Postgres, so turn on Railway's volume backups for the Postgres volume.
 
+**Node security update** (from December 2026): earlier deploys run Node 24.21.0, which has CVE-2026-111497 (memory corruption in the Brotli decoder, possibly remote code execution). In Inbox Zero, a custom MCP server that a signed-in user added could trigger it with a crafted answer. The Inbox Zero service builds from this repo, so Railway offers the fix as an update: accept it. A plain redeploy only rebuilds the old version. The update keeps the same Inbox Zero version and moves Node to 24.24.0. There is no database migration and nothing to set, and you can roll back to the earlier deployment.
+
 ## Why Deploy Inbox Zero on Railway?
 
 Railway is a singular platform to deploy your infrastructure stack. Railway will host your infrastructure so you don't have to deal with configuration, while allowing you to vertically and horizontally scale it.
